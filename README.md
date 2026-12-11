@@ -34,7 +34,15 @@ The frontend also works from any static host (`python3 -m http.server`); push th
 
 The settings screen states which mode is active. Browser-only timers can't deliver notifications once the browser is closed, so don't rely on the fallback.
 
-### Push server setup
+### Quick local setup
+```bash
+npm install
+npm run setup   # creates .env with fresh VAPID keys (git-ignored)
+npm start       # should print: push enabled
+```
+The server loads `.env` automatically on every platform, including Windows.
+
+### Push server setup (manual / production)
 1. `npm install`
 2. Generate VAPID keys: `npm run vapid`
 3. Set environment variables:

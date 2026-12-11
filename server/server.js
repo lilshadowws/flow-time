@@ -9,8 +9,10 @@ import { fileURLToPath } from 'node:url';
 import webpush from 'web-push';
 import { Store } from './store.js';
 import { startScheduler } from './scheduler.js';
+import { loadEnv } from './env.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+loadEnv(path.join(ROOT, '.env'));
 const PORT = Number(process.env.PORT) || 3000;
 const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT } = process.env;
 const pushEnabled = !!(VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && VAPID_SUBJECT);
@@ -20,7 +22,7 @@ if (pushEnabled) {
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
   startScheduler(store);
 } else {
-  console.warn('VAPID_* env vars not set: push disabled. The app will fall back to in-page reminders. Run `npm run vapid`.');
+  console.warn('VAPID_* env vars not set: push disabled. The app will fall back to in-page reminders. Run `npm run setup`, then restart.');
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png',
