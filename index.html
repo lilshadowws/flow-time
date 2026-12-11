@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FLOW-TIME</title>
+  <meta name="description" content="FLOW-TIME — a minimalist retro focus timer. Lock in. Eliminate distractions. Build discipline.">
+  <meta name="theme-color" content="#0B0B0F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/PressStart2P.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-view="home" data-mode="idle">
+  <a class="skip-link" href="#lock-btn">Skip to main action</a>
+
+  <!-- HOME / FOCUS -->
+  <div id="home" class="screen">
+    <header class="topbar" id="topbar">
+      <a class="logo" href="./" aria-label="FLOW-TIME home">
+        <span class="logo__mark" aria-hidden="true"></span>FLOW<span class="logo__dash">-</span>TIME
+      </a>
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings">
+        <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor">
+          <path d="M7 0h2v2h2v1h1v1h2v2h-1v2h1v2h-2v1h-1v1H9v2H7v-2H5v-1H4v-1H2V8h1V6H2V4h2V3h1V2h2zM7 5v1H6v1H5v2h1v1h1v1h2v-1h1V9h1V7h-1V6H9V5z" fill-rule="evenodd"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="stage__inner">
+        <button id="lock-btn" class="lock-btn" type="button" aria-describedby="lock-hint">
+          <span id="lock-label" class="lock-btn__label">LOCK IN</span>
+        </button>
+        <span id="lock-hint" class="sr-only">Starts a focus session and a running timer.</span>
+        <figure id="quote" class="quote" aria-live="off">
+          <blockquote id="quote-text" class="quote__text"></blockquote>
+          <figcaption id="quote-source" class="quote__source"></figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="screen settings" aria-labelledby="settings-title" hidden>
+    <header class="settings__bar">
+      <button id="back-btn" class="back-btn" type="button">
+        <span aria-hidden="true">&lt;</span> BACK
+      </button>
+    </header>
+    <div class="settings__body">
+      <h1 id="settings-title" class="settings__title">SETTINGS</h1>
+
+      <section class="panel" aria-labelledby="quotes-heading">
+        <h2 id="quotes-heading" class="panel__title">Motivational Quotes</h2>
+        <div class="row">
+          <p class="row__text" id="quotes-desc">Show a quote beneath the LOCK IN button.</p>
+          <label class="switch">
+            <input id="quotes-toggle" type="checkbox" role="switch" aria-describedby="quotes-desc">
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__state" data-for="quotes-toggle" aria-hidden="true">OFF</span>
+            <span class="sr-only">Motivational Quotes</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="reminders-heading">
+        <h2 id="reminders-heading" class="panel__title">Daily Reminders</h2>
+        <div class="row">
+          <p class="row__text" id="reminders-desc">A daily notification reminding you to lock in.</p>
+          <label class="switch">
+            <input id="reminders-toggle" type="checkbox" role="switch" aria-describedby="reminders-desc">
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__state" data-for="reminders-toggle" aria-hidden="true">OFF</span>
+            <span class="sr-only">Daily Reminders</span>
+          </label>
+        </div>
+        <div class="row row--time">
+          <label class="row__text" for="reminder-time">Reminder time <span class="muted">(your local time)</span></label>
+          <input id="reminder-time" class="time-input" type="time" value="09:00" required>
+        </div>
+        <p id="reminder-status" class="status" role="status" aria-live="polite"></p>
+        <p id="reminder-help" class="help"></p>
+      </section>
+    </div>
+  </section>
+
+  <!-- CONFIRM DIALOG -->
+  <dialog id="confirm" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog__box">
+      <h2 id="confirm-title" class="dialog__title">Are you sure you want to quit working now?</h2>
+      <div class="dialog__actions">
+        <button id="confirm-yes" class="btn btn--danger" type="button" value="yes">YES</button>
+        <button id="confirm-no" class="btn btn--primary" type="button" value="no" autofocus>NO</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

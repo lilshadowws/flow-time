@@ -1,0 +1,15 @@
+{
+  "name": "flow-time",
+  "version": "1.0.0",
+  "description": "FLOW-TIME — retro focus timer with optional Web Push daily reminders",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/server.js",
+    "vapid": "node server/generate-vapid.js"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
