@@ -8,7 +8,7 @@
   --purple: #580087;
   --purple-hi: #7a1fae;
   --purple-lo: #3a005a;
-  --timer-purple: #a24bd6; /* lighter tint of #580087 so the timer stays readable on near-black */
+  --timer-purple: #580087; /* exact brand purple for the focus-mode timer */
   --surface: #211A32;
   --charcoal: #25252D;
   --orange: #FF8A24;
@@ -109,7 +109,7 @@ body[data-mode="focus"] .lock-btn {
   box-shadow: 0 0 24px rgba(88,0,135,.45), inset 0 0 18px rgba(88,0,135,.25); animation: none;
 }
 body[data-mode="focus"] .lock-btn:hover { box-shadow: 0 0 36px rgba(122,31,174,.6), inset 0 0 24px rgba(88,0,135,.35); }
-body[data-mode="focus"] .lock-btn__label { color: var(--timer-purple); text-shadow: 0 0 14px rgba(162,75,214,.45); }
+body[data-mode="focus"] .lock-btn__label { color: var(--timer-purple); text-shadow: 0 0 10px rgba(122,31,174,.8), 0 0 2px rgba(122,31,174,.9); }
 body[data-mode="focus"] .lock-btn__label { font-size: clamp(1.25rem, 8.4vw, 3.4rem); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 
 /* ---------- quote ---------- */
@@ -169,8 +169,8 @@ body[data-mode="focus"] .skip-link { display: none; }
 
 .row--test { gap: .75rem 1rem; flex-wrap: wrap; justify-content: flex-start; }
 .help--inline { flex: 1; min-width: 12rem; }
-.btn--secondary { min-height: 48px; font-size: .7rem; background: var(--bg); border-color: var(--charcoal); box-shadow: none; }
-.btn--secondary:hover { border-color: var(--orange); color: var(--orange); filter: none; }
+.btn--secondary { min-height: 52px; padding: 0 1.25rem; font-size: .8rem; letter-spacing: .04em; background: var(--orange); color: var(--bg); border: 3px solid var(--bg); box-shadow: inset 3px 3px 0 rgba(255,255,255,.3), inset -3px -3px 0 rgba(0,0,0,.25); }
+.btn--secondary:hover { filter: brightness(1.1); }
 .btn--secondary:disabled { opacity: .5; cursor: wait; }
 
 /* ---------- confirm dialog ---------- */
