@@ -167,6 +167,8 @@ body[data-mode="focus"] .skip-link { display: none; }
 .time-input:focus-visible { border-color: var(--orange); outline-offset: 2px; }
 .time-input:disabled { opacity: .45; }
 
+.btn { cursor: pointer; font-family: var(--pixel); color: var(--text); transition: transform .12s, filter .2s; }
+.btn:active { transform: translate(2px, 2px); }
 .row--test { gap: .75rem 1rem; flex-wrap: wrap; justify-content: flex-start; }
 .help--inline { flex: 1; min-width: 12rem; }
 .btn--secondary { min-height: 52px; padding: 0 1.25rem; font-size: .8rem; letter-spacing: .04em; background: var(--orange); color: var(--bg); border: 3px solid var(--bg); box-shadow: inset 3px 3px 0 rgba(255,255,255,.3), inset -3px -3px 0 rgba(0,0,0,.25); }
@@ -174,18 +176,25 @@ body[data-mode="focus"] .skip-link { display: none; }
 .btn--secondary:disabled { opacity: .5; cursor: wait; }
 
 /* ---------- confirm dialog ---------- */
-.dialog { width: min(92vw, 28rem); max-height: 90dvh; padding: 0; margin: auto; background: var(--surface); color: var(--text); border: 4px solid var(--purple); box-shadow: 0 0 0 4px var(--bg), 0 0 40px rgba(88,0,135,.6); }
-.dialog::backdrop { background: rgba(11,11,15,.88); }
+/* dialog mirrors the LOCK IN button: same purple, bevel, ring and glow, just larger */
+.dialog {
+  width: min(94vw, 44rem); max-height: 92dvh; padding: 0; margin: auto;
+  background: var(--purple); color: var(--text);
+  border: 4px solid var(--bg);
+  box-shadow: inset 6px 6px 0 var(--purple-hi), inset -6px -6px 0 var(--purple-lo), 0 0 0 4px var(--purple), 0 0 48px rgba(88,0,135,.6);
+}
+.dialog::backdrop { background: rgba(11,11,15,.9); }
 .dialog[open] { animation: pop .18s steps(4) both; }
 @keyframes pop { from { transform: scale(.92); opacity: 0; } }
-.dialog__box { margin: 0; padding: clamp(1.25rem, 6vw, 2rem); display: grid; gap: 1.75rem; }
-.dialog__title { margin: 0; font-family: var(--pixel); font-size: clamp(.75rem, 3.6vw, .95rem); line-height: 1.9; text-align: center; }
-.dialog__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.btn { min-height: 56px; padding: 0 1rem; cursor: pointer; font-family: var(--pixel); font-size: .85rem; color: var(--text); border: 3px solid var(--bg); transition: transform .12s, filter .2s; }
-.btn:active { transform: translate(2px, 2px); }
-.btn:hover { filter: brightness(1.2); }
-.btn--primary { background: var(--purple); box-shadow: inset 4px 4px 0 var(--purple-hi), inset -4px -4px 0 var(--purple-lo); }
-.btn--danger { background: var(--charcoal); box-shadow: inset 4px 4px 0 #3a3a45, inset -4px -4px 0 #17171d; }
+.dialog__box { margin: 0; padding: clamp(1.75rem, 8vw, 3.5rem) clamp(1.25rem, 6vw, 3rem); display: grid; gap: clamp(1.5rem, 6vw, 2.5rem); }
+.dialog__title { margin: 0; font-family: var(--pixel); font-size: clamp(.85rem, 4.2vw, 1.5rem); line-height: 1.9; text-align: center; letter-spacing: .02em; text-shadow: 3px 3px 0 var(--bg); }
+.dialog__actions { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 4vw, 1.5rem); }
+.dialog .btn { min-height: clamp(3.5rem, 14vw, 5rem); padding: 0 1rem; cursor: pointer; font-family: var(--pixel); font-size: clamp(.9rem, 4vw, 1.4rem); letter-spacing: .04em; border: 4px solid var(--bg); transition: transform .12s, filter .2s; }
+.dialog .btn:active { transform: translate(3px, 3px); }
+.dialog .btn:hover { filter: brightness(1.15); }
+.dialog .btn:focus-visible { outline: 4px solid var(--orange); outline-offset: 4px; }
+.dialog .btn--primary { background: var(--text); color: var(--bg); box-shadow: inset 4px 4px 0 #fff, inset -4px -4px 0 #b9b3c2; }
+.dialog .btn--danger { background: var(--bg); color: var(--text); box-shadow: inset 4px 4px 0 var(--charcoal), inset -4px -4px 0 #000; }
 
 @media (min-width: 48rem) {
   .icon-btn { width: 56px; height: 56px; }
