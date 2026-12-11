@@ -27,6 +27,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
   '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const PUBLIC = /^\/(index\.html|sw\.js|manifest\.webmanifest|(css|js|fonts|icons)\/[\w.-]+)$/;
 
+const testSent = new Map();
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 
 function readBody(req) {
@@ -56,6 +57,20 @@ async function handleApi(req, res, pathname) {
       || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || !validTimezone(timezone)) return json(res, 400, { error: 'invalid subscription' });
     store.upsert({ endpoint: subscription.endpoint, keys: { p256dh: subscription.keys.p256dh, auth: subscription.keys.auth } }, time, timezone);
     return json(res, 200, { ok: true });
+  }
+  if (pathname === '/api/test') {
+    const rec = typeof body.endpoint === 'string' && store.subs.get(body.endpoint);
+    if (!rec) return json(res, 404, { error: 'unknown subscription' });
+    const last = testSent.get(body.endpoint) || 0;
+    if (Date.now() - last < 3000) return json(res, 429, { error: 'slow down' });
+    testSent.set(body.endpoint, Date.now());
+    try {
+      await webpush.sendNotification(rec.subscription, JSON.stringify({ title: 'FLOW-TIME', body: 'Test notification. Lock in.', url: './' }));
+      return json(res, 200, { ok: true });
+    } catch (err) {
+      if (err.statusCode === 404 || err.statusCode === 410) store.remove(body.endpoint);
+      return json(res, 502, { error: 'push failed', status: err.statusCode });
+    }
   }
   if (pathname === '/api/unsubscribe') {
     if (typeof body.endpoint !== 'string') return json(res, 400, { error: 'invalid' });

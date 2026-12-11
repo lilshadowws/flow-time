@@ -85,6 +85,29 @@ function startLocal() { stopLocal(); checkLocal(); localTimer = setInterval(chec
 function stopLocal() { if (localTimer) clearInterval(localTimer); localTimer = null; }
 
 /**
+ * Send a test notification now. Uses the full server push path when a push subscription exists,
+ * otherwise shows a local notification. Returns { ok, via: 'push'|'local', reason? }.
+ */
+export async function sendTest() {
+  if (!isSupported()) return { ok: false, reason: 'unsupported' };
+  let perm = Notification.permission;
+  if (perm === 'default') { try { perm = await Notification.requestPermission(); } catch { /* ignore */ } }
+  if (perm !== 'granted') return { ok: false, reason: perm === 'denied' ? 'denied' : 'default' };
+  const reg = await registration();
+  if (pushSupported()) {
+    const sub = await reg.pushManager.getSubscription().catch(() => null);
+    if (sub) {
+      try { await api('api/test', { method: 'POST', body: JSON.stringify({ endpoint: sub.endpoint }) }); return { ok: true, via: 'push' }; }
+      catch { return { ok: false, reason: 'push-failed' }; }
+    }
+  }
+  try {
+    await reg.showNotification('FLOW-TIME', { body: 'Test notification. Lock in.', icon: 'icons/icon-192.png', tag: 'flowtime-test' });
+    return { ok: true, via: 'local' };
+  } catch { return { ok: false, reason: 'show-failed' }; }
+}
+
+/**
  * Apply current settings. `requestPermission` should be true only from a user gesture.
  * Returns { ok, mode: 'push'|'local'|'off', reason?: 'unsupported'|'denied'|'default'|'error' }
  */

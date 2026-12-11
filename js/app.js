@@ -1,7 +1,7 @@
 import { nextQuote } from './quotes.js';
 import { getSettings, updateSettings } from './settings.js';
 import { getSessionStart, startSession, endSession, runTimer } from './timer.js';
-import { applyReminders, permission, isSupported } from './reminders.js';
+import { applyReminders, sendTest, permission, isSupported } from './reminders.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -10,6 +10,7 @@ const el = {
   quote: $('quote'), quoteText: $('quote-text'), quoteSource: $('quote-source'),
   settingsBtn: $('settings-btn'), backBtn: $('back-btn'),
   quotesToggle: $('quotes-toggle'), remToggle: $('reminders-toggle'), remTime: $('reminder-time'),
+  testBtn: $('test-btn'), testResult: $('test-result'),
   remStatus: $('reminder-status'), remHelp: $('reminder-help'),
   confirm: $('confirm'), yes: $('confirm-yes'), no: $('confirm-no'),
 };
@@ -149,6 +150,24 @@ el.remTime.addEventListener('change', () => {
   if (!el.remTime.validity.valid || !el.remTime.value) { el.remTime.value = getSettings().reminderTime; return; }
   updateSettings({ reminderTime: el.remTime.value });
   if (getSettings().remindersEnabled) syncReminders();
+});
+
+const TEST_MESSAGES = {
+  unsupported: 'This browser does not support notifications.',
+  denied: 'Blocked: allow notifications for this site in your browser settings (lock icon by the address bar).',
+  default: 'Permission was not granted. Click again and choose Allow.',
+  'push-failed': 'The push server could not deliver it. Check that it is running with VAPID keys, then switch reminders off and on.',
+  'show-failed': 'The browser refused to show the notification. Check Windows/macOS notification settings and Focus Assist / Do Not Disturb.',
+};
+el.testBtn.addEventListener('click', async () => {
+  el.testBtn.disabled = true; el.testResult.textContent = 'Sending…';
+  try {
+    const r = await sendTest();
+    el.testResult.textContent = r.ok
+      ? (r.via === 'push' ? 'Sent through the push server. If nothing appears, check your OS notification / Focus Assist settings.' : 'Shown locally. If nothing appears, check your OS notification / Focus Assist settings.')
+      : TEST_MESSAGES[r.reason] || 'Could not send the test notification.';
+  } catch { el.testResult.textContent = 'Could not send the test notification.'; }
+  finally { el.testBtn.disabled = false; renderSettings(); }
 });
 
 /* ---------- boot ---------- */
