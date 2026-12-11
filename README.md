@@ -65,10 +65,9 @@ Notes: the JSON-file store suits a single instance; use a database if you scale 
 `localStorage`: `flowtime:settings` (quotes on/off, reminder on/off, time) and `flowtime:session` (active session start timestamp, so reload doesn't reset the timer).
 
 ## Hosting on GitHub Pages (frontend only)
-`.github/workflows/pages.yml` publishes the static app to `https://<user>.github.io/flow-time/` on every push to `main`.
+`.github/workflows/pages.yml` publishes the static app to `https://<user>.github.io/flow-time/` on every push to `main` (and to the `claude/amazing-fermi-6hifyz` branch, which is currently this repo's default branch).
 
-1. Merge the work into `main`.
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions** (one-time).
-3. Watch the **Actions** tab; the site URL appears on the deploy job and under Settings → Pages.
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions** (one-time).
+2. Watch the **Actions** tab; the site URL appears on the deploy job and under Settings → Pages.
 
 Limits: Pages is static hosting, so there is no push server. The timer, quotes and settings work anywhere, but daily reminders use the in-page fallback and only fire while FLOW-TIME is open in a tab. For reminders with the browser closed, deploy the Node server (see above) to an always-on host. Free GitHub Pages requires a public repository.
