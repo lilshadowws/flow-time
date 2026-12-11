@@ -1,5 +1,5 @@
 // FLOW-TIME service worker: app-shell cache + Web Push handling.
-const CACHE = 'flowtime-v1';
+const CACHE = 'flowtime-v2';
 const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/quotes.js', 'js/settings.js', 'js/timer.js', 'js/reminders.js',
   'fonts/PressStart2P.ttf', 'fonts/Inter-400.ttf', 'fonts/Inter-600.ttf', 'icons/icon.svg', 'manifest.webmanifest'];
 
@@ -26,7 +26,7 @@ self.addEventListener('push', (e) => {
   try { data = e.data ? e.data.json() : {}; } catch { data = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(data.title || 'FLOW-TIME', {
     body: data.body || 'Time to lock in.',
-    icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'flowtime-daily',
+    icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: data.tag || 'flowtime-daily', renotify: true,
     data: { url: data.url || './' },
   }));
 });

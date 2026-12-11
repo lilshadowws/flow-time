@@ -36,6 +36,7 @@ export function startScheduler(store, log = console) {
           title: 'FLOW-TIME', body: MESSAGES[Math.floor(Math.random() * MESSAGES.length)], url: './',
         }));
         sub.lastSent = date; store.save();
+        log.log(`daily push sent (${sub.time} ${sub.timezone})`);
       } catch (err) {
         if (err.statusCode === 404 || err.statusCode === 410) { store.remove(sub.subscription.endpoint); }
         else log.error('push failed', err.statusCode || err.message);

@@ -67,10 +67,12 @@ async function handleApi(req, res, pathname) {
     if (Date.now() - last < 3000) return json(res, 429, { error: 'slow down' });
     testSent.set(body.endpoint, Date.now());
     try {
-      await webpush.sendNotification(rec.subscription, JSON.stringify({ title: 'FLOW-TIME', body: 'Test notification. Lock in.', url: './' }));
+      await webpush.sendNotification(rec.subscription, JSON.stringify({ title: 'FLOW-TIME', body: 'Test notification. Lock in.', url: './', tag: `flowtime-test-${Date.now()}` }));
+      console.log('test push sent');
       return json(res, 200, { ok: true });
     } catch (err) {
       if (err.statusCode === 404 || err.statusCode === 410) store.remove(body.endpoint);
+      console.error('test push failed:', err.statusCode || err.message);
       return json(res, 502, { error: 'push failed', status: err.statusCode });
     }
   }

@@ -102,7 +102,7 @@ export async function sendTest() {
     }
   }
   try {
-    await reg.showNotification('FLOW-TIME', { body: 'Test notification. Lock in.', icon: 'icons/icon-192.png', tag: 'flowtime-test' });
+    await reg.showNotification('FLOW-TIME', { body: 'Test notification. Lock in.', icon: 'icons/icon-192.png', tag: `flowtime-test-${Date.now()}`, renotify: true });
     return { ok: true, via: 'local' };
   } catch { return { ok: false, reason: 'show-failed' }; }
 }
