@@ -1,7 +1,7 @@
 // FLOW-TIME service worker: app-shell cache + Web Push handling.
-const CACHE = 'flowtime-v2';
+const CACHE = 'flowtime-v3';
 const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/quotes.js', 'js/settings.js', 'js/timer.js', 'js/reminders.js',
-  'fonts/PressStart2P.ttf', 'fonts/Inter-400.ttf', 'fonts/Inter-600.ttf', 'icons/icon.svg', 'manifest.webmanifest'];
+  'fonts/PressStart2P.ttf', 'fonts/Inter-400.ttf', 'fonts/Inter-600.ttf', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
